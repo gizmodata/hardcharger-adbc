@@ -6,10 +6,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.7.3] - 2026-12-24
+
+### Fixed
+
+- **A statement or bulk ingest could run twice** when its answer was lost and its session was gone by the
+  time the driver sent it again (a server restarting at that moment): the driver ran it once more in the
+  new session, so an `INSERT` in autocommit was stored twice and reported once. It now fails with
+  SQLSTATE `08007` and says that it may have run, and the connection goes on in the new session. A
+  request that the server never received can get the same error, because the driver can't always tell the
+  two apart: after a 502 or 504 from a proxy, or when a connection it reused broke.
+- **Errors after a lost answer say so**: a statement, ingest or commit whose answer was lost, or a statement
+  whose end the driver couldn't learn, fails with SQLSTATE `08007` and says that it may have run.
+
 ### Changed
 
-- **Built on chargewire-adbc 2.5.2** (was 2.5.0). Its 2.5.1 and 2.5.2 changed only its Python package
-  (`connect(read_only=True)` and its PyPI page); the Go driver this library links is unchanged.
+- **Built on chargewire-adbc 2.5.3** (was 2.5.0), which has both fixes.
 
 ## [2.7.2] - 2026-11-20
 
