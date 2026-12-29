@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/gizmodata/hardcharger-adbc"><img src="https://img.shields.io/badge/GitHub-gizmodata%2Fhardcharger--adbc-blue.svg?logo=Github" alt="GitHub repository"></a>
   <a href="https://github.com/gizmodata/hardcharger-adbc/actions/workflows/ci.yml"><img src="https://github.com/gizmodata/hardcharger-adbc/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://pypi.org/project/adbc-driver-hardcharger/"><img src="https://img.shields.io/pypi/v/adbc-driver-hardcharger?logo=pypi" alt="PyPI version"></a>
   <a href="https://pypi.org/project/adbc-driver-hardcharger/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10 or later"></a>
